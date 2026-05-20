@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOLZFOTO – Rustikale Fotobox</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<!-- SEO & Open Graph -->
+<meta name="description" content="HOLZFOTO – Rustikale Fotobox aus echtem Holz. Perfekt für Hochzeiten, Geburtstage und Events in warmem, edlem Design.">
+<meta property="og:title" content="HOLZFOTO – Rustikale Fotobox">
+<meta property="og:description" content="Handgefertigte Fotobox aus Holz. Warm, edel und einzigartig – ideal für Hochzeiten, Geburtstage und Events.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fotobox-holzfoto.netlify.app/">
+<meta property="og:image" content="bild1.jpg">
+
+<!-- Favicon (wenn du eins hast) -->
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* Grundzustand: Element ist unsichtbar */
+.scroll-anim {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+/* Wenn sichtbar: Animation aktiv */
+.scroll-anim.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Von links rein */
+.slide-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s ease;
+will-change: transform, opacity;
+}
+.slide-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Von rechts rein */
+.slide-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.8s ease;
+will-change: transform, opacity;
+}
+.slide-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ================================
+   HOLZFOTO – Farbpalette (Hybrid)
+================================ */
+:root {
+    --brown-dark: #3E2F1E;
+    --brown-medium: #6B4F2A;
+    --beige: #F4E9D8;
+    --gold: #D4A373;
+    --warm-grey: #E7E2DC;
+    --text-dark: #2A1F14;
+    --text-light: #FAF7F2;
+    --shadow-soft: 0 4px 12px rgba(0,0,0,0.15);
+    --shadow-hard: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+/* ================================
+   GLOBAL
+================================ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: var(--beige);
+    color: var(--text-dark);
+    scroll-behavior: smooth;
+}
+
+section {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-family: "Cinzel", serif;
+    color: var(--brown-dark);
+}
+
+h2 {
+    font-size: 2.4em;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--gold);
+    font-family: "Cinzel", serif;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+/* ================================
+   NAVIGATION (Desktop + Mobile)
+================================ */
+header {
+    background: var(--brown-dark);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: var(--shadow-hard);
+}
+
+.nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo-icon {
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    border:2px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 1.1em;
+}
+
+.nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    color: var(--beige);
+}
+
+.nav-logo-text span:first-child {
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+.nav-logo-text span:last-child {
+    font-size: 0.8em;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--beige);
+    text-decoration: none;
+    font-family: "Cinzel", serif;
+    font-size: 1em;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: 0.2s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Mobile Burger */
+.burger {
+    display: none;
+    width: 40px;
+    height: 32px;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.burger span {
+    display: block;
+    height: 4px;
+    border-radius: 3px;
+    background: var(--beige);
+    transition: 0.3s;
+}
+
+#nav-toggle {
+    display: none;
+}
+
+.mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: var(--brown-dark);
+    padding: 10px 20px 20px;
+}
+
+.mobile-nav a {
+    color: var(--beige);
+    text-decoration: none;
+    font-family: "Cinzel", serif;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Burger Animation */
+#nav-toggle:checked + label .line1 {
+    transform: translateY(10px) rotate(45deg);
+}
+#nav-toggle:checked + label .line2 {
+    opacity: 0;
+}
+#nav-toggle:checked + label .line3 {
+    transform: translateY(-10px) rotate(-45deg);
+}
+#nav-toggle:checked ~ .mobile-nav {
+    display: flex;
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 850px) {
+    .nav-links {
+        display: none;
+    }
+    .burger {
+        display: flex;
+    }
+}
+
+/* ================================
+   SLIDESHOW (Hybrid)
+================================ */
+.slideshow-wrapper {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+}
+
+.slideshow {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.slideshow img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: slideShow 25s infinite;
+}
+
+.slideshow img:nth-child(1) { animation-delay: 0s; }
+.slideshow img:nth-child(2) { animation-delay: 5s; }
+.slideshow img:nth-child(3) { animation-delay: 10s; }
+.slideshow img:nth-child(4) { animation-delay: 15s; }
+.slideshow img:nth-child(5) { animation-delay: 20s; }
+
+@keyframes slideShow {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    22% { opacity: 1; }
+    30% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Overlay für besseren Kontrast */
+.slideshow-overlay {
+    position:absolute;
+    inset:0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.35));
+}
+
+.header-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--text-light);
+    text-align: center;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    padding: 0 20px;
+}
+
+.header-content h1 {
+    font-size: 2.8em;
+    margin-bottom: 10px;
+}
+
+.header-content p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", serif;
+    font-size: 1.1em;
+    border: 2px solid var(--gold);
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background: var(--brown-dark);
+    color: var(--beige);
+}
+
+.btn-primary:hover {
+    background: var(--brown-medium);
+    transform: scale(1.05);
+}
+
+.btn-secondary {
+    background: var(--beige);
+    color: var(--brown-dark);
+}
+
+.btn-secondary:hover {
+    background: var(--warm-grey);
+    transform: scale(1.05);
+}
+
+/* Sticky Button Mobile */
+.sticky-book-btn {
+    display: none;
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 998;
+}
+@media (max-width: 700px) {
+    .sticky-book-btn {
+        display: inline-block;
+    }
+}
+
+/* ================================
+   CARDS (Hybrid)
+================================ */
+.card {
+    background: var(--beige);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid var(--warm-grey);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hard);
+}
+
+.highlight {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-hard);
+    transform: scale(1.03);
+}
+
+/* ================================
+   GRIDS
+================================ */
+.grid {
+    display: grid;
+    gap: 25px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* ================================
+   TEXTBEREICHE
+================================ */
+.text-block {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-size: 1.05em;
+}
+
+/* ================================
+   GALERIE
+================================ */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.gallery-item::after {
+    content: "";
+    position:absolute;
+    inset:0;
+    border: 3px solid rgba(212,163,115,0.7);
+    border-radius: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.9);
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* ================================
+   FAQ
+================================ */
+.faq-section {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.faq-item {
+    background: var(--beige);
+    border: 2px solid var(--warm-grey);
+    border-radius: 14px;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--brown-dark);
+    color: var(--beige);
+    font-size: 1.1em;
+    font-family: "Cinzel", serif;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-question::after {
+    content: "›";
+    font-size: 1.3em;
+    transition: transform 0.25s;
+}
+
+.faq-question.active::after {
+    transform: rotate(90deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    background: var(--beige);
+    transition: max-height 0.35s ease;
+    padding: 0 20px;
+}
+
+.faq-answer p {
+    margin: 15px 0 18px;
+    font-size: 1.05em;
+}
+
+/* ================================
+   FOOTER
+================================ */
+footer {
+    background: var(--brown-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 25px 10px 35px;
+    margin-top: 80px;
+    font-family: "Cinzel", serif;
+    font-size: 0.9em;
+}
+
+.footer-links {
+    margin-top: 8px;
+    font-family: "Inter", sans-serif;
+}
+
+.footer-links a {
+    color: var(--gold);
+    text-decoration: none;
+    margin: 0 8px;
+    font-size: 0.9em;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 600px) {
+    .header-content h1 {
+        font-size: 2.1em;
+    }
+    .header-content p {
+        font-size: 1.05em;
+    }
+    section {
+        margin: 60px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".scroll-anim");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+});
+</script>
+
+<!-- Sticky Buchungs-Button (Mobile) -->
+<a href="buchen.html" class="btn btn-primary sticky-book-btn">Jetzt buchen</a>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="nav">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">📷</div>
+            <div class="nav-logo-text">
+                <span>HOLZFOTO</span>
+                <span>Rustikale Fotobox</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#start">Start</a>
+            <a href="#ueber">Über mich</a>
+            <a href="#warum">Warum wir?</a>
+            <a href="#preise">Preise</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <!-- Burger für Mobile -->
+        <input type="checkbox" id="nav-toggle">
+        <label for="nav-toggle" class="burger">
+            <span class="line1"></span>
+            <span class="line2"></span>
+            <span class="line3"></span>
+        </label>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <a href="#start" onclick="document.getElementById('nav-toggle').checked=false;">Start</a>
+        <a href="#ueber" onclick="document.getElementById('nav-toggle').checked=false;">Über mich</a>
+        <a href="#warum" onclick="document.getElementById('nav-toggle').checked=false;">Warum wir?</a>
+        <a href="#preise" onclick="document.getElementById('nav-toggle').checked=false;">Preise</a>
+        <a href="#galerie" onclick="document.getElementById('nav-toggle').checked=false;">Galerie</a>
+        <a href="#faq" onclick="document.getElementById('nav-toggle').checked=false;">FAQ</a>
+        <a href="buchen.html" onclick="document.getElementById('nav-toggle').checked=false;">Buchen</a>
+    </nav>
+</header>
+
+<!-- SLIDESHOW -->
+<div class="slideshow-wrapper">
+    <div class="slideshow">
+        <img src="bild1.jpg" alt="HOLZFOTO Fotobox">
+        <img src="bild2.jpg" alt="Fotobox auf Hochzeit">
+        <img src="bild3.jpg" alt="Gäste vor der Fotobox">
+        <img src="bild4.jpg" alt="Detail Holzdesign">
+        <img src="bild5.jpg" alt="Fotobox im Einsatz">
+    </div>
+    <div class="slideshow-overlay"></div>
+    <div class="header-content">
+<section class="scroll-anim">
+        <h1>HOLZFOTO – Rustikale Fotobox</h1>
+        <p>Perfekt für Hochzeiten, Geburtstage & Events – mit warmem Holzdesign und moderner Technik.</p>
+</section>
+        <a href="buchen.html" class="btn btn-primary">Jetzt buchen</a>
+    </div>
+</div>
+
+<!-- START -->
+<section id="start">
+    <h2>Willkommen bei HOLZFOTO</h2>
+    <div class="subtitle">Rustikal. Warm. Einzigartig.</div>
+    <div class="text-block">
+        <p>
+            HOLZFOTO verbindet echte Handarbeit mit moderner Technik.  
+            Unsere Fotobox ist nicht nur ein Gerät – sie ist ein Erlebnis.  
+            Warmes Holz, hochwertige Kamera, intuitive Bedienung und ein Look, der auf jedem Event heraussticht.
+        </p>
+    </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section id="ueber">
+    <h2>Über mich</h2>
+    <div class="subtitle">Der Kopf hinter HOLZFOTO</div>
+    <div class="text-block">
+        <p>
+            Hey, ich bin Lukas – Fotograf, Holz‑DIY‑Fan und der Erbauer der HOLZFOTO‑Box.  
+            Ich wollte eine Fotobox schaffen, die nicht wie jede andere aussieht.  
+            Keine Plastikbox, kein Standard‑Design – sondern etwas mit Charakter, Wärme und echtem Handwerk.
+        </p>
+    </div>
+</section>
+
+<!-- WARUM WIR -->
+<section id="warum">
+    <h2>Warum HOLZFOTO?</h2>
+    <div class="subtitle">Drei Gründe</div>
+
+    <div class="grid grid-3">
+        <div class="card">
+            <h3>🌲 Echtes Holzdesign</h3>
+            <p>
+                Handgefertigt, warm und einzigartig.  
+                Die HOLZFOTO‑Box fügt sich perfekt in jede Location ein.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📸 Professionelle Technik</h3>
+            <p>
+                DSLR‑Kamera, hochwertige Beleuchtung und intuitive Bedienung  
+                sorgen für gestochen scharfe Fotos.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🤝 Rundum‑Service</h3>
+            <p>
+                Lieferung, Aufbau, Abbau – alles inklusive.  
+                Du musst dich um nichts kümmern.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- PREISE -->
+<section id="preise">
+    <h2>Unsere Pakete</h2>
+    <div class="subtitle">Transparent & fair</div>
+
+    <div class="grid grid-3">
+        <div class="card">
+            <h3>Standard – 180 €</h3>
+            <hr style="border:none;border-top:2px solid var(--gold);margin:8px 0 14px;">
+            <ul style="list-style:none;padding-left:0;line-height:1.7;">
+                <li>📸 DSLR‑Kamera</li>
+                <li>🎉 Requisiten‑Set</li>
+                <li>⬇️ QR‑Download</li>
+                <li>🚚 Lieferung</li>
+                <li>🔧 Aufbau & Abbau</li>
+            </ul>
+            <a class="btn btn-primary" href="buchen.html">Jetzt buchen</a>
+        </div>
+        <div class="card highlight">
+            <h3>Premium – 220 €</h3>
+            <div style="font-size:0.85em;color:var(--gold);margin-bottom:6px;">Meist gebucht</div>
+            <hr style="border:none;border-top:2px solid var(--gold);margin:4px 0 14px;">
+            <ul style="list-style:none;padding-left:0;line-height:1.7;">
+                <li>📸 Alles aus Standard</li>
+                <li>🖨️ Sofortdruck</li>
+                <li>💾 USB‑Stick</li>
+                <li>💶 Ausdrucke 0,15 €</li>
+                <li>🎬 Hintergrundsystem</li>
+            </ul>
+            <a class="btn btn-primary" href="buchen.html">Jetzt buchen</a>
+        </div>
+        <div class="card">
+            <h3>PremiumPlus – 320 €</h3>
+            <hr style="border:none;border-top:2px solid var(--gold);margin:8px 0 14px;">
+            <ul style="list-style:none;padding-left:0;line-height:1.7;">
+                <li>📸 Alles aus Premium</li>
+                <li>🖨️ 50 Ausdrucke</li>
+                <li>🌐 Online‑Galerie</li>
+                <li>📘 Fotoalbum</li>
+            </ul>
+            <a class="btn btn-primary" href="buchen.html">Jetzt buchen</a>
+        </div>
+
+    </div>
+</section>
+<!-- KUNDENBEWERTUNGEN -->
+<section id="bewertungen">
+    <h2>Kundenbewertungen</h2>
+    <div class="subtitle">Echte Stimmen zufriedener Gäste</div>
+
+    <div class="grid grid-3">
+        <div class="card">
+            <h3>⭐️⭐️⭐️⭐️⭐️</h3>
+            <p>
+                „Die HOLZFOTO‑Box war das Highlight unserer Hochzeit!  
+                Super Qualität, wunderschönes Design und total unkompliziert im Aufbau.“
+            </p>
+            <p style="font-style:italic;color:var(--gold);">– Anna & Tobias, Regensburg</p>
+        </div>
+
+        <div class="card highlight">
+            <h3>⭐️⭐️⭐️⭐️⭐️</h3>
+            <p>
+                „Ich liebe das rustikale Holz‑Design – endlich mal keine Plastik‑Box!  
+                Die Fotos sind gestochen scharf und der Druck ging blitzschnell.“
+            </p>
+            <p style="font-style:italic;color:var(--gold);">– Lisa M., Schwandorf</p>
+        </div>
+
+        <div class="card">
+            <h3>⭐️⭐️⭐️⭐️</h3>
+            <p>
+                „Top Service, pünktliche Lieferung und super Betreuung.  
+                Unsere Gäste hatten mega Spaß – absolute Empfehlung!“
+            </p>
+            <p style="font-style:italic;color:var(--gold);">– Markus K., Amberg</p>
+        </div>
+    </div>
+</section>
+<!-- GALERIE -->
+<section id="galerie">
+    <h2>Galerie</h2>
+    <div class="subtitle">Ein Eindruck vom Look</div>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="bild1.jpg" alt="HOLZFOTO Fotobox">
+        </div>
+        <div class="gallery-item">
+            <img src="bild2.jpg" alt="Fotobox auf Hochzeit">
+        </div>
+        <div class="gallery-item">
+            <img src="bild3.jpg" alt="Gäste vor der Fotobox">
+        </div>
+        <div class="gallery-item">
+            <img src="bild4.jpg" alt="Detail Holzdesign">
+        </div>
+        <div class="gallery-item">
+            <img src="bild5.jpg" alt="Fotobox im Einsatz">
+        </div>
+        <div class="gallery-item">
+            <img src="bild1.jpg" alt="HOLZFOTO Fotobox">
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+    <h2>Häufige Fragen</h2>
+    <div class="subtitle">Alles, was du wissen musst</div>
+
+    <div class="faq-item">
+        <button class="faq-question">Wie funktioniert die Buchung?</button>
+        <div class="faq-answer"><p>Einfach Datum auswählen, Formular ausfüllen und abschicken. Du erhältst eine Bestätigung per E‑Mail.</p></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">Wie lange kann ich die Fotobox nutzen?</button>
+        <div class="faq-answer"><p>Du bekommst die Box für einen ganzen Tag – ohne Zeitlimit. Aufbau und Abbau sind inklusive.</p></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">Wie läuft die Lieferung ab?</button>
+        <div class="faq-answer"><p>Wir liefern die Fotobox rechtzeitig zur Location, bauen sie auf und holen sie nach dem Event wieder ab.</p></div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">Was passiert bei Schäden?</button>
+        <div class="faq-answer"><p>Normale Gebrauchsspuren sind kein Problem. Größere Schäden werden individuell und fair mit dir geklärt.</p></div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 HOLZFOTO – Rustikale Fotobox
+    <div class="footer-links">
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="haftung.html">Haftung</a>
+</div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// FAQ Funktion
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+        const answer = button.nextElementSibling;
+        const isOpen = answer.style.maxHeight;
+
+        document.querySelectorAll(".faq-answer").forEach(a => a.style.maxHeight = null);
+        document.querySelectorAll(".faq-question").forEach(b => b.classList.remove("active"));
+
+        if (!isOpen) {
+            answer.style.maxHeight = answer.scrollHeight + "px";
+            button.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

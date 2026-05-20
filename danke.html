@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danke – HOLZFOTO</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --brown-dark: #3E2F1E;
+    --brown-medium: #6B4F2A;
+    --beige: #F4E9D8;
+    --gold: #D4A373;
+    --warm-grey: #E7E2DC;
+    --text-dark: #2A1F14;
+    --shadow-soft: 0 4px 12px rgba(0,0,0,0.15);
+    --shadow-hard: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: var(--beige);
+    color: var(--text-dark);
+}
+
+/* HEADER */
+header {
+    background: var(--brown-dark);
+    padding: 16px 0;
+    box-shadow: var(--shadow-hard);
+}
+
+.nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo-icon {
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    border:2px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 1.1em;
+}
+
+.nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    color: var(--beige);
+}
+
+.nav-logo-text span:first-child {
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+.nav-logo-text span:last-child {
+    font-size: 0.8em;
+    color: var(--gold);
+}
+
+.nav-links a {
+    color: var(--beige);
+    text-decoration: none;
+    margin-left: 20px;
+    font-family: "Cinzel", serif;
+}
+
+/* CONTENT */
+section {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.thank-box {
+    background: var(--beige);
+    padding: 40px;
+    border-radius: 18px;
+    border: 2px solid var(--warm-grey);
+    box-shadow: var(--shadow-hard);
+    animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-family: "Cinzel", serif;
+    font-size: 2.6em;
+    color: var(--brown-dark);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--gold);
+    font-family: "Cinzel", serif;
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 1.15em;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 26px;
+    background: var(--brown-dark);
+    color: var(--beige);
+    border-radius: 8px;
+    font-size: 1.15em;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    font-family: "Cinzel", serif;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: var(--brown-medium);
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+    background: var(--brown-dark);
+    color: var(--beige);
+    text-align: center;
+    padding: 25px;
+    margin-top: 80px;
+    font-family: "Cinzel", serif;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">📷</div>
+            <div class="nav-logo-text">
+                <span>HOLZFOTO</span>
+                <span>Rustikale Fotobox</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html#start">Start</a>
+            <a href="index.html#ueber">Über mich</a>
+            <a href="index.html#warum">Warum wir?</a>
+            <a href="index.html#preise">Preise</a>
+            <a href="index.html#galerie">Galerie</a>
+            <a href="index.html#faq">FAQ</a>
+        </nav>
+    </div>
+</header>
+
+<section>
+    <div class="thank-box">
+        <h1>Danke für deine Buchung!</h1>
+        <div class="subtitle">Wir melden uns so schnell wie möglich</div>
+
+        <p>
+            Deine Anfrage wurde erfolgreich übermittelt.  
+            Du erhältst in Kürze eine Bestätigung per E‑Mail.  
+            Falls du noch Fragen hast, kannst du dich jederzeit melden.
+        </p>
+
+        <a href="index.html" class="btn">Zurück zur Startseite</a>
+    </div>
+</section>
+
+<footer>
+    © 2026 HOLZFOTO – Rustikale Fotobox
+</footer>
+
+</body>
+</html>
